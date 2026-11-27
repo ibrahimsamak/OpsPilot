@@ -43,8 +43,12 @@ public static class ChatEndpoints
             Sse.Start(http);
             try
             {
-                await foreach (var evt in orchestrator.StreamAsync(request, http.User, ct))
-                    await Sse.WriteAsync(http.Response, evt, ct);
+                // In plain words, this says: "give me a drop → send it to the browser → give me the next drop → send it → … until the tap is empty."
+                // await foreach (var evt in orchestrator.StreamAsync(request, http.User, ct))
+                //     await Sse.WriteAsync(http.Response, evt, ct);
+
+                //.NET 10 has a built-in StreamingResponse equivalent (python):
+                TypedResults.ServerSentEvents(orchestrator.StreamAsync(request, http.User, ct));
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {

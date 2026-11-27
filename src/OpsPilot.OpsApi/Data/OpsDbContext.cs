@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace OpsPilot.OpsApi.Data;
 
-public sealed class OpsDbContext(DbContextOptions<OpsDbContext> options) : DbContext(options)
+public  class OpsDbContext(DbContextOptions<OpsDbContext> options) : DbContext(options)
 {
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Order> Orders => Set<Order>();

@@ -2,7 +2,7 @@ using System.Net.Http.Headers;
 
 namespace OpsPilot.Orchestrator.Ops;
 
-public sealed class ForwardUserTokenHandler(IHttpContextAccessor accessor) : DelegatingHandler
+public  class ForwardUserTokenHandler(IHttpContextAccessor accessor) : DelegatingHandler
 {
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {

@@ -4,7 +4,7 @@ public enum OrderStatus { Pending, Paid, PaymentFailed, Shipped, Cancelled }
 
 public enum PaymentStatus { Succeeded, Failed }
 
-public sealed class Product
+public  class Product
 {
     public string Sku { get; set; } = "";
     public string Name { get; set; } = "";
@@ -13,7 +13,7 @@ public sealed class Product
     public int Reserved { get; set; }
 }
 
-public sealed class Order
+public  class Order
 {
     public int Id { get; set; }
     public string CustomerRef { get; set; } = "";
@@ -24,7 +24,7 @@ public sealed class Order
     public List<Payment> Payments { get; set; } = [];
 }
 
-public sealed class OrderLine
+public  class OrderLine
 {
     public int Id { get; set; }
     public int OrderId { get; set; }
@@ -33,7 +33,7 @@ public sealed class OrderLine
     public decimal UnitPrice { get; set; }
 }
 
-public sealed class Payment
+public  class Payment
 {
     public int Id { get; set; }
     public int OrderId { get; set; }
@@ -45,7 +45,7 @@ public sealed class Payment
     public DateTimeOffset AttemptedAt { get; set; }
 }
 
-public sealed class StockReservation
+public  class StockReservation
 {
     public int Id { get; set; }
     public string Sku { get; set; } = "";

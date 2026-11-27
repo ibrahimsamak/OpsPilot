@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Design;
 
 namespace OpsPilot.Orchestrator.Knowledge;
 
-public sealed class KnowledgeDbContextFactory : IDesignTimeDbContextFactory<KnowledgeDbContext>
+public  class KnowledgeDbContextFactory : IDesignTimeDbContextFactory<KnowledgeDbContext>
 {
     public KnowledgeDbContext CreateDbContext(string[] args) =>
         new(new DbContextOptionsBuilder<KnowledgeDbContext>()

@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace OpsPilot.Orchestrator.Ops;
 
-public sealed class OpsApiClient(HttpClient http)
+public  class OpsApiClient(HttpClient http)
 {
     public Task<JsonElement> GetOrderAsync(int orderId, CancellationToken ct) =>
         SendAsync(HttpMethod.Get, $"orders/{orderId}", null, ct);

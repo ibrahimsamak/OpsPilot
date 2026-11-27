@@ -7,10 +7,10 @@ using Pgvector;
 
 namespace OpsPilot.Orchestrator.Knowledge;
 
-public sealed record IngestionReport(int Files, int Updated, int Unchanged, int Removed, int ChunksWritten);
+public  record IngestionReport(int Files, int Updated, int Unchanged, int Removed, int ChunksWritten);
 
 
-public sealed class IngestionService(
+public  class IngestionService(
     KnowledgeDbContext db,
     IEmbeddingGenerator<string, Embedding<float>> embedder,
     IOptions<KnowledgeOptions> options,

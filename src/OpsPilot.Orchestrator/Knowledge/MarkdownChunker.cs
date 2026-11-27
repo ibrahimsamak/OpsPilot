@@ -1,7 +1,7 @@
 using System.Text;
 
 namespace OpsPilot.Orchestrator.Knowledge;
-public sealed record TextChunk(int Index, string Heading, string Content);
+public  record TextChunk(int Index, string Heading, string Content);
 public static class MarkdownChunker
 {
     public static IReadOnlyList<TextChunk> Split(string markdown, int maxChars = 1200, int overlapChars = 150)

@@ -4,33 +4,47 @@ using OpsPilot.Orchestrator.Chat;
 
 namespace OpsPilot.Orchestrator.Knowledge;
 
-public sealed record GroundingResult(IReadOnlyList<Citation> Citations, IReadOnlyList<string> UnknownIds);
+public  record GroundingResult(IReadOnlyList<Citation> Citations, IReadOnlyList<string> UnknownIds);
 
-public sealed partial class CitationCollector
+
+public  partial class CitationCollector
 {
     private readonly ConcurrentDictionary<string, KnowledgeHit> _retrieved = new();
 
+    // Called by KnowledgeSearch after every search.
     public void Register(IEnumerable<KnowledgeHit> hits)
     {
-        foreach (var hit in hits) _retrieved[hit.Id] = hit;
+        foreach (var hit in hits)
+            _retrieved[hit.Id] = hit;
     }
 
+    // Called once the full answer is done.
+    // Real citation   = the model cited a chunk we actually retrieved.
+    // Unknown id      = the model cited something we never gave it (likely made up).
     public GroundingResult Resolve(string answer)
     {
-        var ids = CitationId().Matches(answer).Select(m => m.Groups[1].Value).Distinct().ToList();
+        var citations = new List<Citation>();
+        var unknownIds = new List<string>();
 
-        var citations = ids
-            .Where(_retrieved.ContainsKey)
-            .Select(id => _retrieved[id])
-            .Select(h => new Citation(h.Id, h.Source, h.Heading, Snippet(h.Content)))
-            .ToList();
+        foreach (var id in FindCitedIds(answer))
+        {
+            if (_retrieved.TryGetValue(id, out var hit))
+                citations.Add(new Citation(hit.Id, hit.Source, hit.Heading, Snippet(hit.Content)));
+            else
+                unknownIds.Add(id);
+        }
 
-        var unknown = ids.Where(id => !_retrieved.ContainsKey(id)).ToList();
-        return new GroundingResult(citations, unknown);
+        return new GroundingResult(citations, unknownIds);
     }
 
-    private static string Snippet(string text) => text.Length <= 280 ? text : text[..277] + "...";
+    // Every distinct "something.md#number" in the answer text.
+    private static IEnumerable<string> FindCitedIds(string answer) =>
+        CitationIdPattern().Matches(answer).Select(m => m.Value).Distinct();
 
-    [GeneratedRegex(@"([A-Za-z0-9._\-]+\.md#\d+)")]
-    private static partial Regex CitationId();
+    // Short preview for the UI: max 280 characters.
+    private static string Snippet(string text) =>
+        text.Length <= 280 ? text : text[..277] + "...";
+
+    [GeneratedRegex(@"[A-Za-z0-9._\-]+\.md#\d+")]
+    private static partial Regex CitationIdPattern();
 }

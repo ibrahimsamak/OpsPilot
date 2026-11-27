@@ -1,6 +1,6 @@
 namespace OpsPilot.Orchestrator.Knowledge;
 
-public sealed class KnowledgeOptions
+public  class KnowledgeOptions
 {
     public const string Section = "Knowledge";
 

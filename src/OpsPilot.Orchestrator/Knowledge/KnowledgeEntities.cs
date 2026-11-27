@@ -2,7 +2,7 @@ using Pgvector;
 
 namespace OpsPilot.Orchestrator.Knowledge;
 
-public sealed class KnowledgeDocument
+public  class KnowledgeDocument
 {
     public string Source { get; set; } = "";
     public string ContentHash { get; set; } = "";
@@ -10,7 +10,7 @@ public sealed class KnowledgeDocument
     public DateTimeOffset IngestedAt { get; set; }
 }
 
-public sealed class DocChunk
+public  class DocChunk
 {
     public long Id { get; set; }
     public string Source { get; set; } = "";

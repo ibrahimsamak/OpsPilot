@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace OpsPilot.Orchestrator.Knowledge;
 
-public sealed class KnowledgeDbContext(DbContextOptions<KnowledgeDbContext> options) : DbContext(options)
+public  class KnowledgeDbContext(DbContextOptions<KnowledgeDbContext> options) : DbContext(options)
 {
     public const int EmbeddingDimensions = 1536;
 

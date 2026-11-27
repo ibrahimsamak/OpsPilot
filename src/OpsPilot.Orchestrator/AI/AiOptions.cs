@@ -1,6 +1,6 @@
 namespace OpsPilot.Orchestrator.AI;
 
-public sealed class AiOptions
+public  class AiOptions
 {
     public const string Section = "AzureOpenAI";
 

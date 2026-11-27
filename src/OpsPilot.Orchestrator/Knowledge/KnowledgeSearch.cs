@@ -6,10 +6,10 @@ using Pgvector.EntityFrameworkCore;
 
 namespace OpsPilot.Orchestrator.Knowledge;
 
-public sealed record KnowledgeHit(string Id, string Source, string Heading, string Content, double Score);
+public  record KnowledgeHit(string Id, string Source, string Heading, string Content, double Score);
 
 
-public sealed class KnowledgeSearch(
+public  class KnowledgeSearch(
     KnowledgeDbContext db,
     IEmbeddingGenerator<string, Embedding<float>> embedder,
     CitationCollector citations,

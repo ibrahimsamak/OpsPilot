@@ -3,13 +3,13 @@ using Microsoft.Extensions.AI;
 
 namespace OpsPilot.Orchestrator.Chat;
 
-public sealed record ChatMessageDto(string Role, string Content);
+public  record ChatMessageDto(string Role, string Content);
 
-public sealed record ChatRequest(List<ChatMessageDto> Messages);
+public  record ChatRequest(List<ChatMessageDto> Messages);
 
-public sealed record Citation(string Id, string Source, string Heading, string Snippet);
+public  record Citation(string Id, string Source, string Heading, string Snippet);
 
-public sealed record ChatEvent(string Type, object Data)
+public  record ChatEvent(string Type, object Data)
 {
     public static ChatEvent Delta(string text) => new("delta", new {text});
     public static ChatEvent Tool(string name, IDictionary<string, object>? arguments)=> new ("tool", new{name, arguments});

@@ -7,7 +7,7 @@ using OpsPilot.Orchestrator.Telemetry;
 
 namespace OpsPilot.Orchestrator.Tools;
 
-public sealed class OpsTools(
+public  class OpsTools(
     OpsApiClient ops,
     KnowledgeSearch knowledge,
     IHttpContextAccessor httpContextAccessor,

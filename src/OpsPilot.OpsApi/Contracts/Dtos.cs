@@ -2,9 +2,9 @@ using OpsPilot.OpsApi.Data;
 
 namespace OpsPilot.OpsApi.Contracts;
 
-public sealed record OrderLineDto(string Sku, int Quantity, decimal UnitPrice);
+public  record OrderLineDto(string Sku, int Quantity, decimal UnitPrice);
 
-public sealed record PaymentDto(
+public  record PaymentDto(
     int Id, decimal Amount, string Status, string Provider,
     string? FailureCode, string? FailureMessage, DateTimeOffset AttemptedAt)
 {
@@ -12,7 +12,7 @@ public sealed record PaymentDto(
         new(p.Id, p.Amount, p.Status.ToString(), p.Provider, p.FailureCode, p.FailureMessage, p.AttemptedAt);
 }
 
-public sealed record OrderDto(
+public  record OrderDto(
     int Id, string CustomerRef, string Status, decimal Total, DateTimeOffset CreatedAt,
     IReadOnlyList<OrderLineDto> Lines, IReadOnlyList<PaymentDto> Payments)
 {
@@ -22,7 +22,7 @@ public sealed record OrderDto(
         o.Payments.OrderBy(p => p.AttemptedAt).Select(PaymentDto.From).ToList());
 }
 
-public sealed record PaymentFailureDto(
+public  record PaymentFailureDto(
     int OrderId, decimal Amount, string FailureCode, string? FailureMessage, DateTimeOffset AttemptedAt);
 
-public sealed record ReserveStockRequest(int Quantity, int? OrderId, string Reason);
+public  record ReserveStockRequest(int Quantity, int? OrderId, string Reason);

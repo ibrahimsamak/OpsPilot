@@ -25,7 +25,7 @@ namespace OpsPilot.Orchestrator.Chat;
 
 
 
-public sealed class ChatOrchestrator(
+public  class ChatOrchestrator(
     IChatClient chat,
     OpsTools tools,
     CitationCollector citations,
@@ -36,7 +36,7 @@ public sealed class ChatOrchestrator(
         var available = ToolCatalog.For(user, tools);
         List<ChatMessage> messages =
         [
-                   new(ChatRole.System, Prompts.Agent(user, available.Select(t => t.Name))),.. ChatHistory.ToMessages(request)
+            new(ChatRole.System, Prompts.Agent(user, available.Select(t => t.Name))),.. ChatHistory.ToMessages(request)
         ];
 
         var options = new ChatOptions
